@@ -18,10 +18,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
       - run: npm install
       - run: npm run check
       - run: npm test
+      - run: python3 -m unittest discover -s tests -p 'python_*.py'
       - run: npm run build
       - uses: actions/upload-artifact@v4
         with:
@@ -45,6 +45,9 @@ jobs:
       - run: BUILD_TARGET=capacitor npm run build
       - run: npx cap add android
       - run: npx cap sync android
+      - run: mkdir -p android/app/src/main/java/com/chromaatelier/app/plugins
+      - run: cp native-android/MainActivity.kt android/app/src/main/java/com/chromaatelier/app/MainActivity.kt
+      - run: cp native-android/plugins/*.kt android/app/src/main/java/com/chromaatelier/app/plugins/
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - run: mkdir -p dist && cp android/app/build/outputs/apk/debug/app-debug.apk dist/chroma-atelier-debug.apk
       - uses: actions/upload-artifact@v4
