@@ -37,7 +37,7 @@ class HueGyroPlugin : Plugin(), SensorEventListener {
     fun stop(call: PluginCall) {
         manager?.unregisterListener(this)
         active = false
-        call.resolve()
+        call.resolve(JSObject())
     }
 
     override fun onSensorChanged(event: SensorEvent?) {
