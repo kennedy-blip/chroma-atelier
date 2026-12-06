@@ -1,6 +1,5 @@
 {
   "framework": "sveltekit",
   "buildCommand": "npm run build",
-  "installCommand": "npm ci",
-  "outputDirectory": ".svelte-kit"
+  "installCommand": "npm install"
 }

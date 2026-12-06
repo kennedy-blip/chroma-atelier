@@ -1,0 +1,12 @@
+{
+  "name": "Chroma Atelier — Color Systems Studio",
+  "short_name": "Chroma Atelier",
+  "description": "A perceptual color studio for palettes, accessibility, generative art and design tokens.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#111114",
+  "theme_color": "#111114",
+  "orientation": "any",
+  "icons": []
+}
