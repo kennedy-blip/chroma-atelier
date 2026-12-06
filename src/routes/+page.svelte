@@ -183,7 +183,7 @@
     <div class="header-center"><span class="live-dot"></span> COLOR SYSTEMS STUDIO <span class="header-sep">/</span> <span class="muted">BUILD 43</span></div>
     <div class="header-actions">
       <button class="quiet-chip" on:click={()=>theme=theme==='obsidian'?'daylight':theme==='daylight'?'darkroom':'obsidian'}>{theme==='obsidian'?'◐ Obsidian':theme==='daylight'?'☼ Daylight':'◉ Darkroom'}</button>
-      <button class="quiet-chip" on:click={()=>activeDrawer='tokens'}>Export ↗</button>
+      <a class="quiet-chip" href="/download/apk">Android APK ↗</a><button class="quiet-chip" on:click={()=>activeDrawer='tokens'}>Export ↗</button>
     </div>
   </header>
 
