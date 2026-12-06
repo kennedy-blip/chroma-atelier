@@ -1,0 +1,7 @@
+{
+  "appId": "com.chromaatelier.app",
+  "appName": "Chroma Atelier",
+  "webDir": "build",
+  "bundledWebRuntime": false,
+  "server": { "androidScheme": "https" }
+}
