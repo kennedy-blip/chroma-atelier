@@ -150,7 +150,8 @@
   $: contrast=palette.length>1?contrastRatio(palette[auditPair[0]]?.hex||'#000000',palette[auditPair[1]]?.hex||'#FFFFFF'):1;
   $: apca=palette.length>1?apcaLc(palette[auditPair[0]]?.hex||'#000000',palette[auditPair[1]]?.hex||'#FFFFFF'):0;
   onMount(()=>{
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});\n    const hour=new Date().getHours();
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+    const hour=new Date().getHours();
     hue=hour>=6&&hour<11?34:hour>=11&&hour<17?205:hour>=17&&hour<20?18:248;
     lightness=hour>=6&&hour<18?0.69:0.58;
     chroma=0.15;
