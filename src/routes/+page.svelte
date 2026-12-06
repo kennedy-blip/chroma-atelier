@@ -145,12 +145,12 @@
     ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();
   }
   function clearCanvas() { const ctx=canvas?.getContext('2d');if(ctx){ctx.clearRect(0,0,canvas.width,canvas.height);notify('Canvas cleared');} }
-  function exportCanvas() { if(canvas) downloadText('chroma-artwork.png',canvas.toDataURL('image/png'),'image/png'); }
+  function exportCanvas() { if(canvas) { const link=document.createElement('a'); link.href=canvas.toDataURL('image/png'); link.download='chroma-artwork.png'; link.click(); } }
   $: selectedHex=palette[selected]?.hex||'#8B7CFF';
   $: contrast=palette.length>1?contrastRatio(palette[auditPair[0]]?.hex||'#000000',palette[auditPair[1]]?.hex||'#FFFFFF'):1;
   $: apca=palette.length>1?apcaLc(palette[auditPair[0]]?.hex||'#000000',palette[auditPair[1]]?.hex||'#FFFFFF'):0;
   onMount(()=>{
-    const hour=new Date().getHours();
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});\n    const hour=new Date().getHours();
     hue=hour>=6&&hour<11?34:hour>=11&&hour<17?205:hour>=17&&hour<20?18:248;
     lightness=hour>=6&&hour<18?0.69:0.58;
     chroma=0.15;
