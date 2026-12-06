@@ -67,7 +67,7 @@
     lightness=l; chroma=c; hue=h;
   }
   async function copyColor(hex) {
-    try { await navigator.clipboard.writeText(hex); notify(hex+' copied'); }
+    try { await navigator.clipboard.writeText(hex); window.Capacitor?.Plugins?.AtelierHaptics?.tick?.(); notify(hex+' copied'); }
     catch { notify('Clipboard permission unavailable'); }
   }
   function toggleLock(i) {
@@ -151,6 +151,13 @@
   $: apca=palette.length>1?apcaLc(palette[auditPair[0]]?.hex||'#000000',palette[auditPair[1]]?.hex||'#FFFFFF'):0;
   onMount(()=>{
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+    const gyro = window.Capacitor?.Plugins?.HueGyro;
+    let gyroListener;
+    if (window.Capacitor?.isNativePlatform?.() && gyro) {
+      gyro.addListener('hueChange', event => { hue=event.hue; updateSelected(); })
+        .then(handle => { gyroListener=handle; });
+      gyro.start().catch(() => {});
+    }
     const hour=new Date().getHours();
     hue=hour>=6&&hour<11?34:hour>=11&&hour<17?205:hour>=17&&hour<20?18:248;
     lightness=hour>=6&&hour<18?0.69:0.58;
@@ -161,7 +168,7 @@
     if(saved){try{const parsed=JSON.parse(saved);if(Array.isArray(parsed)&&parsed.length)palette=parsed;}catch{}}
     const save=()=>localStorage.setItem('chroma-atelier-palette',JSON.stringify(palette));
     window.addEventListener('beforeunload',save);
-    return ()=>{window.removeEventListener('beforeunload',save);if(imageUrl)URL.revokeObjectURL(imageUrl);};
+    return ()=>{window.removeEventListener('beforeunload',save);gyro?.stop?.();gyroListener?.remove?.();if(imageUrl)URL.revokeObjectURL(imageUrl);};
   });
 </script>
 
