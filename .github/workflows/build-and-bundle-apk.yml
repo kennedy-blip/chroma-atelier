@@ -49,7 +49,7 @@ jobs:
       - run: npx cap sync android
       - run: mkdir -p android/app/src/main/java/com/chromaatelier/app/plugins
       - run: cp native-android/MainActivity.kt android/app/src/main/java/com/chromaatelier/app/MainActivity.kt
-      - run: cp native-android/plugins/*.kt android/app/src/main/java/com/chromaatelier/app/plugins/
+      - run: cp native-android/plugins/*.kt android/app/src/main/java/com/chromaatelier/app/plugins/\n      - run: sed -i '/<manifest/a\\    <uses-permission android:name="android.permission.VIBRATE" />' android/app/src/main/AndroidManifest.xml
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - run: mkdir -p dist && cp android/app/build/outputs/apk/debug/app-debug.apk dist/chroma-atelier-debug.apk
       - uses: actions/upload-artifact@v4
